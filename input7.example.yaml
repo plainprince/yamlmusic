@@ -1,0 +1,119 @@
+music:
+  name: "Ambient Birthday Wishes"
+  info: "Gentle atmospheric rendition of Happy Birthday with piano melody and warm pads"
+  duration_seconds: 90
+  bpm: 80
+  loop: 1
+
+tracks:
+  - name: "bass_foundation"
+    notes:
+      tones: [1]
+      scale: "c2major"
+    waveform: "sine"
+    volume: 0.15
+    envelope:
+      attack_seconds: 3
+      sustain_seconds: 9999
+      release_seconds: 5
+    timing:
+      note_duration_seconds: 90
+      start_beats: 0
+      loop: 0
+
+  - name: "warm_pad"
+    notes:
+      tones: [1, 3, 5]
+      scale: "c3major"
+    waveform: "triangle"
+    volume: 0.12
+    envelope:
+      attack_seconds: 8
+      sustain_seconds: 9999
+      release_seconds: 10
+    timing:
+      note_duration_seconds: 90
+      start_beats: 0
+      loop: 0
+
+  - name: "melody_part1"
+    notes:
+      tones: [5, 5, 6, 5, 8, 7]
+      scale: "c4major"
+    instrument: "piano"
+    volume: 0.18
+    envelope:
+      attack_seconds: 0.5
+      decay_seconds: 1
+      sustain_seconds: 2
+      release_seconds: 3
+    timing:
+      note_duration_seconds: 4
+      start_beats: 0
+      loop: 1
+
+  - name: "melody_part2"
+    notes:
+      tones: [5, 5, 6, 5, 10, 8]
+      scale: "c4major"
+    instrument: "piano"
+    volume: 0.18
+    envelope:
+      attack_seconds: 0.5
+      decay_seconds: 1
+      sustain_seconds: 2
+      release_seconds: 3
+    timing:
+      note_duration_seconds: 4
+      start_beats: 24
+      loop: 1
+
+  - name: "melody_part3"
+    notes:
+      tones: [5, 5, 13, 10, 8, 7, 6]
+      scale: "c4major"
+    instrument: "piano"
+    volume: 0.18
+    envelope:
+      attack_seconds: 0.5
+      decay_seconds: 1
+      sustain_seconds: 2
+      release_seconds: 3
+    timing:
+      note_duration_seconds: 4
+      start_beats: 48
+      loop: 1
+
+  - name: "final_chord"
+    notes:
+      tones: [1, 3, 5, 8]
+      scale: "c3major"
+    waveform: "sine"
+    volume: 0.2
+    envelope:
+      attack_seconds: 2
+      sustain_seconds: 15
+      release_seconds: 8
+    timing:
+      note_duration_seconds: 25
+      start_beats: 72
+      loop: 1
+
+effects:
+  - type: "pink_noise"
+    volume: 0.02
+    params:
+      min_frequency_hz: 100
+      max_frequency_hz: 2000
+      modulation:
+        rate_hz: 0.1
+        depth: 0.15
+
+mixing:
+  master_volume: 0.7
+  reverb:
+    enabled: true
+    room_size: 0.7
+    damping: 0.5
+    wet_level: 0.3
+  stereo_width: 0.6

@@ -1,0 +1,258 @@
+music:
+  name: "Input 4 - Massive Polyrhythm 2-8"
+  bpm: 120
+  duration_seconds: 3600 # 1 Hour
+  loop: 1
+
+tracks:
+  # Base Drone
+  - name: "Root Drone"
+    waveform: "sine"
+    volume: 0.3
+    timing:
+      start_beats: 0
+      note_duration_seconds: 4.0
+      loop: 0 # Infinite
+    notes:
+      scale: "C2major"
+      tones: [1]
+    envelope:
+      attack_seconds: 1.0
+      release_seconds: 1.0
+
+  # Pattern 2 (Every 2 beats) - Root
+  - name: "Pattern 2"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.0 # 120 BPM = 0.5s/beat, so 2 beats = 1.0s
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [1, 5] # Toggle root/fifth
+    envelope:
+      attack_seconds: 0.05
+      release_seconds: 0.5
+
+  # Pattern 3 (Every 3 beats)
+  - name: "Pattern 3"
+    waveform: "triangle"
+    volume: 0.4
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.5 # 3 beats = 1.5s
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [2, 4, 6]
+    envelope:
+      attack_seconds: 0.1
+      release_seconds: 0.5
+
+  # Pattern 4 (Every 4 beats)
+  - name: "Pattern 4"
+    waveform: "sine"
+    volume: 0.4
+    timing:
+      start_beats: 0
+      note_duration_seconds: 2.0 # 4 beats = 2.0s
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [3, 5, 7, 2]
+    envelope:
+      attack_seconds: 0.2
+      release_seconds: 1.0
+
+  # Pattern 5 (Every 5 beats)
+  - name: "Pattern 5"
+    instrument: "piano"
+    volume: 0.4
+    timing:
+      start_beats: 0
+      note_duration_seconds: 2.5 # 5 beats = 2.5s
+      loop: 0
+    notes:
+      scale: "C4major"
+      tones: [1, 3, 5, 7, 9]
+    envelope:
+      attack_seconds: 0.05
+      release_seconds: 0.5
+
+  # Pattern 6 (Every 6 beats)
+  - name: "Pattern 6"
+    instrument: "piano"
+    volume: 0.2
+    timing:
+      start_beats: 0
+      note_duration_seconds: 3.0 # 6 beats = 3.0s
+      loop: 0
+    notes:
+      scale: "C4major"
+      tones: [2, 4, 6, 8, 6, 4]
+    envelope:
+      attack_seconds: 0.5
+      release_seconds: 1.5
+
+  # Pattern 7 (Every 7 beats)
+  - name: "Pattern 7"
+    waveform: "triangle"
+    volume: 0.15
+    timing:
+      start_beats: 0
+      note_duration_seconds: 3.5 # 7 beats = 3.5s
+      loop: 0
+    notes:
+      scale: "C5major"
+      tones: [1, 2, 3, 4, 3, 2, 1]
+    envelope:
+      attack_seconds: 0.1
+      release_seconds: 0.5
+
+  # Pattern 8 (Every 8 beats)
+  - name: "Pattern 8"
+    instrument: "piano"
+    volume: 0.4
+    timing:
+      start_beats: 0
+      note_duration_seconds: 4.0 # 8 beats = 4.0s
+      loop: 0
+    notes:
+      scale: "C2major"
+      tones: [1, 5, 1, 5, 1, 5, 1, 5]
+    envelope:
+      attack_seconds: 0.05
+      release_seconds: 0.8
+
+  # ------------------------------------------------------------------
+  # BEAT PATTERNS (from input3 second part)
+  # ------------------------------------------------------------------
+
+  # "Dup dup dup dup" (Fast Kick)
+  - name: "Fast Kick Beat"
+    instrument: "kick"
+    volume: 0.7
+    timing:
+      start_beats: 0
+      note_duration_seconds: 0.5 # 120BPM = 0.5s per beat
+      loop: 0
+    notes:
+      frequencies: [1]
+    envelope:
+      startFreq: 120
+      endFreq: 50
+      decay: 0.15
+
+  # "Duup duup" (Slower/Deeper Kick)
+  - name: "Slow Deep Kick"
+    instrument: "kick"
+    volume: 0.8
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.0 # Every 2 beats
+      loop: 0
+    notes:
+      frequencies: [1]
+    envelope:
+      startFreq: 80
+      endFreq: 20
+      decay: 0.6
+
+  # "Doouup" (Very slow synth bass)
+  - name: "Deep Synth Bass"
+    waveform: "triangle"
+    volume: 0.6
+    timing:
+      start_beats: 0
+      note_duration_seconds: 2.0 # Every 4 beats
+      loop: 0
+    notes:
+      scale: "C2minor"
+      tones: [1, 1, 4, 5]
+    envelope:
+      attack_seconds: 0.5
+      decay_seconds: 0.5
+      sustain_seconds: 0.5
+      release_seconds: 0.5
+
+  # 3 Note Pattern (2,3,4 on C3)
+  - name: "Mid Pattern 3-note"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 0.333 # Triplet feel approx
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [2, 3, 4] # D E F
+    envelope:
+      attack_seconds: 0.05
+      release_seconds: 0.2
+
+  # 4 Note Pattern (5,6,7,8 on C3)
+  - name: "High Pattern 4-note"
+    waveform: "sine"
+    volume: 0.4
+    timing:
+      start_beats: 0
+      note_duration_seconds: 0.25 # 16th notes
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [5, 6, 7, 8] # G A B C(next octave)
+    envelope:
+      attack_seconds: 0.02
+      release_seconds: 0.1
+
+  # Really slow C2 bass at 135 BPM background
+  # At 135 BPM: 1 beat = 60/135 = 0.444s, so 8 beats = 3.555s
+  - name: "Slow C2 Background"
+    waveform: "sine"
+    volume: 0.3
+    timing:
+      start_beats: 0
+      note_duration_seconds: 3.555 # 8 beats at 135 BPM
+      loop: 0
+    notes:
+      scale: "C2major"
+      tones: [1]
+    envelope:
+      attack_seconds: 1.0
+      decay_seconds: 0.5
+      sustain_seconds: 1.5
+      release_seconds: 0.555
+
+  # Slow evolving pad: "dooooeeeepppppp duuuuuuueeeeepppp"
+  # Goes up slowly, then down slowly in a harmonic pattern
+  - name: "Evolving Pad Background"
+    waveform: "sine"
+    volume: 0.25
+    timing:
+      start_beats: 0
+      note_duration_seconds: 8.0 # Very slow, 8 seconds per note
+      loop: 0
+    notes:
+      scale: "C2major"
+      tones: [1, 1, 1, 1, 3, 3, 3, 3, 5, 5, 5, 5, 3, 3, 3, 3] # C C C C E E E E G G G G E E E E
+    envelope:
+      attack_seconds: 2.0
+      decay_seconds: 1.0
+      sustain_seconds: 4.0
+      release_seconds: 1.0
+
+effects:
+  - type: "brown_noise"
+    volume: 0.15
+    params:
+      min_frequency_hz: 20
+      max_frequency_hz: 100
+
+mixing:
+  master_volume: 1.0
+  reverb:
+    enabled: true
+    room_size: 0.8
+    wet_level: 0.4
+

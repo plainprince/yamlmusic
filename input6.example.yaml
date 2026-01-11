@@ -1,0 +1,133 @@
+music:
+  name: "Deep Background Pulse"
+  info: "Non-repetitive YouTube background music with clear 4/4 beat and layered harmonic instruments"
+  duration_seconds: 600
+  bpm: 85
+  loop: 1
+
+tracks:
+  # Deep bass drone - foundation
+  - name: "bass_foundation"
+    notes:
+      tones: [1]
+      scale: "c2major"
+    waveform: "sine"
+    volume: 0.15
+    envelope:
+      attack_seconds: 8
+      sustain_seconds: 9999
+      release_seconds: 10
+    timing:
+      note_duration_seconds: 120
+      start_beats: 0
+      loop: 0
+
+  # 3-note harmonic layer (major triad)
+  - name: "warm_pad_triad"
+    notes:
+      tones: [1, 3, 5]
+      scale: "c3major"
+    waveform: "triangle"
+    volume: 0.12
+    envelope:
+      attack_seconds: 6
+      sustain_seconds: 9999
+      release_seconds: 8
+    timing:
+      note_duration_seconds: 90
+      start_beats: 2
+      loop: 0
+
+  # 4-note harmonic layer (minor pentatonic) - complements the major triad
+  - name: "harmonic_pad_pentatonic"
+    notes:
+      tones: [1, 3, 5, 6]
+      scale: "a3minor"
+    waveform: "supersaw"
+    volume: 0.10
+    envelope:
+      attack_seconds: 5
+      sustain_seconds: 9999
+      release_seconds: 7
+    timing:
+      note_duration_seconds: 60
+      start_beats: 4
+      loop: 0
+
+  # Main melody - piano/sine mix
+  - name: "lead_melody"
+    notes:
+      tones: [1, 3, 5, 8, 10, 12]
+      scale: "c4major"
+    waveform: "sine"
+    instrument: "piano"
+    volume: 0.25
+    envelope:
+      attack_seconds: 1.5
+      decay_seconds: 3
+      sustain_seconds: 2
+      release_seconds: 4
+    timing:
+      note_duration_seconds: 8
+      start_beats: 0
+      loop: 0
+
+  # Clear 4/4 beat - "dup dup dup dup" pattern
+  - name: "kick_drum"
+    notes:
+      frequencies: [80]
+    waveform: "triangle"
+    volume: 0.35
+    envelope:
+      attack_seconds: 0.05
+      decay_seconds: 0.3
+      sustain_seconds: 0.1
+      release_seconds: 0.2
+    timing:
+      note_duration_seconds: 0.5
+      start_beats: 0
+      loop: 0
+
+  # Subtle snare for beat definition
+  - name: "snare_accent"
+    notes:
+      frequencies: [200]
+    waveform: "square"
+    volume: 0.18
+    envelope:
+      attack_seconds: 0.02
+      decay_seconds: 0.4
+      sustain_seconds: 0.1
+      release_seconds: 0.3
+    timing:
+      note_duration_seconds: 0.3
+      start_beats: 8  # Every 2nd and 4th beat
+      loop: 0
+
+effects:
+  - type: "pink_noise"
+    volume: 0.04
+    params:
+      min_frequency_hz: 80
+      max_frequency_hz: 800
+      modulation:
+        rate_hz: 0.03
+        depth: 0.15
+
+  - type: "slow_filter_sweep"
+    volume: 0.3
+    params:
+      target: "master"
+      min_cutoff_hz: 400
+      max_cutoff_hz: 1200
+      sweep_duration_seconds: 45
+      loop: true
+
+mixing:
+  master_volume: 0.8
+  reverb:
+    enabled: true
+    room_size: 0.7
+    damping: 0.5
+    wet_level: 0.25
+  stereo_width: 0.6

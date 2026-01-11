@@ -1,0 +1,210 @@
+music:
+  name: "Input 3 - Instruments & Effects Test"
+  bpm: 120
+  duration_seconds: 40
+  loop: 1
+
+tracks:
+  # ------------------------------------------------------------------
+  # SECTION 1: TESTING INDIVIDUAL INSTRUMENTS (0-10s)
+  # ------------------------------------------------------------------
+  
+  # Basic Sine Wave
+  - name: "Sine Test"
+    waveform: "sine"
+    volume: 0.6
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.0
+      loop: 1 # Play once
+    notes:
+      scale: "C3major"
+      tones: [1, 3, 5, 8] # C E G C
+    envelope:
+      attack_seconds: 0.1
+      release_seconds: 0.1
+
+  # Piano-like Instrument
+  - name: "Piano Test"
+    instrument: "piano"
+    volume: 0.6
+    timing:
+      start_beats: 4
+      note_duration_seconds: 0.5
+      loop: 1
+    notes:
+      scale: "C4major"
+      tones: [1, 2, 3, 4]
+    envelope:
+      attack_seconds: 0.05
+      decay_seconds: 0.2
+      sustain_seconds: 0.1
+      release_seconds: 0.5
+
+  # Drums (Kick, Snare, HiHat)
+  - name: "Kick Test"
+    instrument: "kick"
+    volume: 0.8
+    timing:
+      start_beats: 8
+      note_duration_seconds: 0.5
+      loop: 1
+    notes:
+      frequencies: [100, 100, 100, 100] # Freq ignored for drums usually
+    envelope:
+      startFreq: 150
+      endFreq: 40
+      decay: 0.3
+
+  - name: "Snare Test"
+    instrument: "snare"
+    volume: 0.7
+    timing:
+      start_beats: 10
+      note_duration_seconds: 0.5
+      loop: 1
+    notes:
+      frequencies: [100, 100]
+    envelope:
+      toneFreq: 200
+      noiseMix: 0.7
+
+  - name: "HiHat Test"
+    instrument: "hihat"
+    volume: 0.5
+    timing:
+      start_beats: 12
+      note_duration_seconds: 0.25
+      loop: 1
+    notes:
+      frequencies: [1, 1, 1, 1]
+    envelope:
+      closed: true
+      duration: 0.1
+
+  # ------------------------------------------------------------------
+  # SECTION 2: BEATS & PATTERNS (10s+)
+  # ------------------------------------------------------------------
+
+  # "Dup dup dup dup" (Fast Kick)
+  - name: "Fast Kick Beat"
+    instrument: "kick"
+    volume: 0.7
+    timing:
+      start_beats: 20
+      note_duration_seconds: 0.5 # 120BPM = 0.5s per beat
+      loop: 20 # 10 seconds worth
+    notes:
+      frequencies: [1] # Placeholder
+    envelope:
+      startFreq: 120
+      endFreq: 50
+      decay: 0.15
+
+  # "Duup duup" (Slower/Deeper Kick)
+  - name: "Slow Deep Kick"
+    instrument: "kick"
+    volume: 0.8
+    timing:
+      start_beats: 20
+      note_duration_seconds: 1.0 # Every 2 beats
+      loop: 10
+    notes:
+      frequencies: [1]
+    envelope:
+      startFreq: 80
+      endFreq: 20
+      decay: 0.6
+
+  # "Doouup" (Very slow synth bass)
+  - name: "Deep Synth Bass"
+    waveform: "triangle"
+    volume: 0.6
+    timing:
+      start_beats: 20
+      note_duration_seconds: 2.0 # Every 4 beats
+      loop: 5
+    notes:
+      scale: "C2minor"
+      tones: [1, 1, 4, 5]
+    envelope:
+      attack_seconds: 0.5
+      decay_seconds: 0.5
+      sustain_seconds: 0.5
+      release_seconds: 0.5
+
+  # 3 Note Pattern (2,3,4 on C3)
+  - name: "Mid Pattern 3-note"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 20
+      note_duration_seconds: 0.333 # Triplet feel approx
+      loop: 30
+    notes:
+      scale: "C3major"
+      tones: [2, 3, 4] # D E F
+    envelope:
+      attack_seconds: 0.05
+      release_seconds: 0.2
+
+  # 4 Note Pattern (5,6,7,8 on C3)
+  - name: "High Pattern 4-note"
+    waveform: "sine"
+    volume: 0.4
+    timing:
+      start_beats: 20
+      note_duration_seconds: 0.25 # 16th notes
+      loop: 40
+    notes:
+      scale: "C3major"
+      tones: [5, 6, 7, 8] # G A B C(next octave)
+    envelope:
+      attack_seconds: 0.02
+      release_seconds: 0.1
+
+effects:
+  # White Noise Sweep
+  - type: "white_noise"
+    volume: 0.1
+    params:
+      min_frequency_hz: 500
+      max_frequency_hz: 5000
+      fade_in_seconds: 5
+      fade_out_seconds: 5
+
+  # Pink Noise Background
+  - type: "pink_noise"
+    volume: 0.15
+    params:
+      min_frequency_hz: 100
+      max_frequency_hz: 1000
+      modulation:
+        rate_hz: 0.2
+        depth: 0.3
+
+  # Brown Noise Rumble (New!)
+  - type: "brown_noise"
+    volume: 0.3
+    params:
+      min_frequency_hz: 20
+      max_frequency_hz: 200
+
+  # Filter Sweep
+  - type: "slow_filter_sweep"
+    volume: 0.4 # Wet/Dry mix
+    params:
+      target: "master"
+      min_cutoff_hz: 200
+      max_cutoff_hz: 4000
+      sweep_duration_seconds: 10
+      loop: true
+
+mixing:
+  master_volume: 1.0
+  reverb:
+    enabled: true
+    room_size: 0.7
+    wet_level: 0.3
+  stereo_width: 0.7
+

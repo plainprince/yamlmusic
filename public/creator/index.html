@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>YAML Music Creator</title>
+	<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="container">
+		<h1>Play Around</h1>
+		
+		<!-- Play Around Mode -->
+		<div id="playMode" class="mode-panel">
+			<div class="info-box">
+				<h3>Play Around Mode</h3>
+				<p><strong>Drums:</strong> 1 = Kick, 2 = Snare, 3 = HiHat</p>
+				<p><strong>Row 1 (QWE...):</strong> Piano</p>
+				<p><strong>Row 2 (ASD...):</strong> Triangle</p>
+				<p><strong>Row 3 (ZXC...):</strong> Sine</p>
+				<p><strong>Octave:</strong> +/- or =/- to change octave</p>
+				<p><strong>Envelope:</strong> [ ] for attack, ; ' for release</p>
+				<p><strong>Envelope modifiers:</strong> Shift = slow, normal = medium, Opt/Alt = fast</p>
+				<p>Click keys to configure mappings</p>
+			</div>
+			<div class="keyboard-config">
+				<h4>Keyboard Configuration</h4>
+				<div id="keyboardMapping"></div>
+			</div>
+			<div class="envelope-visual">
+				<h4>Envelope Visualization</h4>
+				<canvas id="envelopeCanvas" width="400" height="200"></canvas>
+			</div>
+			<div class="status" id="playStatus">Press keys to play</div>
+		</div>
+	</div>
+
+	<script type="module" src="app.js"></script>
+</body>
+</html>

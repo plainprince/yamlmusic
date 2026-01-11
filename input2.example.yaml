@@ -1,0 +1,185 @@
+music:
+  name: "Deep Layered Background"
+  info: "Long-form background music with deep tones, clear beat, and non-repetitive harmonic layers"
+  duration_seconds: 3600  # 1 hour
+  bpm: 85
+  loop: 3  # 3 hours total
+
+tracks:
+  # Foundation - single deep bass note
+  - name: "bass_foundation"
+    notes:
+      tones: [1]
+      scale: "c2major"
+    waveform: "sine"
+    volume: 0.20
+    envelope:
+      attack_seconds: 8
+      sustain_seconds: 9999
+      release_seconds: 12
+    timing:
+      note_duration_seconds: 150
+      start_beats: 0
+      loop: 0
+
+  # 3-note harmonic layer (C major triad: C-E-G)
+  - name: "triad_pad"
+    notes:
+      tones: [1, 3, 5]  # Root, third, fifth
+      scale: "c3major"
+    waveform: "triangle"
+    volume: 0.18
+    envelope:
+      attack_seconds: 10
+      sustain_seconds: 9999
+      release_seconds: 15
+    timing:
+      note_duration_seconds: 120
+      start_beats: 0
+      loop: 0
+
+  # 4-note harmonic layer (C major add9: C-E-G-D)
+  - name: "add9_pad"
+    notes:
+      tones: [1, 2, 3, 5]  # Root, second (ninth), third, fifth
+      scale: "c3major"
+    waveform: "sine"
+    volume: 0.15
+    envelope:
+      attack_seconds: 12
+      sustain_seconds: 9999
+      release_seconds: 18
+    timing:
+      note_duration_seconds: 90
+      start_beats: 4
+      loop: 0
+
+  # Melody - piano up and down pattern
+  - name: "melody_piano"
+    notes:
+      tones: [1, 2, 3, 5, 3, 2]  # Up and down melodic pattern
+      scale: "c3major"
+    instrument: "piano"
+    volume: 0.28  # Hearable melody
+    envelope:
+      attack_seconds: 0.8
+      decay_seconds: 2
+      sustain_seconds: 1.5
+      release_seconds: 3
+    timing:
+      note_duration_seconds: 7
+      start_beats: 0
+      loop: 0
+
+  # Secondary melody layer - sine wave (mid-range)
+  - name: "melody_sine"
+    notes:
+      tones: [1, 3, 5, 3]  # Up and down, stays lower
+      scale: "c3major"
+    waveform: "sine"
+    volume: 0.12
+    envelope:
+      attack_seconds: 2
+      sustain_seconds: 9999
+      release_seconds: 4
+    timing:
+      note_duration_seconds: 15
+      start_beats: 2
+      loop: 0
+
+  # Fast top melody - 4/5 polyrhythm creates non-repetitive pattern
+  - name: "fast_melody_lead"
+    notes:
+      tones: [1, 3, 2, 1]  # 4 notes - up and down pattern
+      scale: "c3major"
+    instrument: "piano"
+    volume: 0.35  # Louder than other melodies
+    envelope:
+      attack_seconds: 0.3
+      decay_seconds: 0.8
+      sustain_seconds: 0.4
+      release_seconds: 1
+    timing:
+      note_duration_seconds: 2.5  # Fast notes
+      start_beats: 0
+      loop: 0
+
+  # Counter melody - 5 note pattern (creates polyrhythm with 4-note pattern)
+  - name: "counter_melody"
+    notes:
+      tones: [1, 2, 3, 5, 6]  # 5 notes
+      scale: "c3major"
+    waveform: "triangle"
+    volume: 0.25
+    envelope:
+      attack_seconds: 0.5
+      decay_seconds: 1
+      sustain_seconds: 0.6
+      release_seconds: 1.5
+    timing:
+      note_duration_seconds: 3.5  # Different timing = polyrhythm
+      start_beats: 1
+      loop: 0
+
+  # Kick drum - "dup" (clear 4/4 beat)
+  - name: "kick_drum"
+    notes:
+      tones: [1]  # Root note in C1 (very deep)
+      scale: "c1major"
+    waveform: "sine"
+    volume: 0.40  # Louder and hearable
+    envelope:
+      attack_seconds: 0.01
+      decay_seconds: 0.25
+      sustain_seconds: 0.05
+      release_seconds: 0.15
+    timing:
+      note_duration_seconds: 0.706  # Exactly 4 beats per bar at 85 BPM
+      start_beats: 0
+      loop: 0
+
+  # Bass drum accent (every downbeat)
+  - name: "bass_accent"
+    notes:
+      tones: [5]  # Fifth in C1 (G1, slightly higher for definition)
+      scale: "c1major"
+    waveform: "triangle"
+    volume: 0.35
+    envelope:
+      attack_seconds: 0.02
+      decay_seconds: 0.3
+      sustain_seconds: 0.08
+      release_seconds: 0.2
+    timing:
+      note_duration_seconds: 2.824  # One per bar (4 beats at 85 BPM)
+      start_beats: 0
+      loop: 0
+
+effects:
+  - type: "pink_noise"
+    volume: 0.025  # Very subtle
+    params:
+      min_frequency_hz: 60
+      max_frequency_hz: 500  # Keep it deep
+      modulation:
+        rate_hz: 0.02
+        depth: 0.1
+
+  - type: "slow_filter_sweep"
+    volume: 0.15  # Subtle filter movement
+    params:
+      target: "master"
+      min_cutoff_hz: 200
+      max_cutoff_hz: 800  # Keep frequencies low
+      sweep_duration_seconds: 60
+      loop: true
+
+mixing:
+  master_volume: 1.0  # Full volume
+  reverb:
+    enabled: true
+    room_size: 0.8
+    damping: 0.6
+    wet_level: 0.35
+  stereo_width: 0.65
+

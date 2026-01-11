@@ -1,0 +1,193 @@
+music:
+  name: "Input 8 - Layered Composition"
+  info: "Drums, melody, and layered backgrounds"
+  duration_seconds: 3600
+  bpm: 120
+  loop: 1
+
+tracks:
+  # 1. Drums: kick on all 4 beats (4/4), quiet hi-hat and short snare on top
+  - name: "drums_kick"
+    instrument: "kick"
+    volume: 0.975  # 150% of 0.65 = 0.975
+    timing:
+      start_beats: 0
+      note_duration_seconds: 0.5  # 120 BPM = 0.5s per beat, plays on all 4 beats
+      loop: 0
+    notes:
+      frequencies: [1, 1, 1, 1]  # All 4 beats
+    envelope:
+      startFreq: 120
+      endFreq: 50
+      decay: 0.15
+
+  - name: "drums_hihat"
+    instrument: "hihat"
+    volume: 0.15  # Quiet hi-hat
+    timing:
+      start_beats: 0.5
+      note_duration_seconds: 0.5  # Every beat - keep timing same
+      loop: 0
+    notes:
+      frequencies: [1, -1, 1, -1]  # Play on beats 0.5 and 2.5, skip others (shorter/more sparse)
+    envelope:
+      closed: true
+      duration: 0.05  # Shorter duration
+
+  - name: "drums_snare"
+    instrument: "snare"
+    volume: 0.25  # Much quieter - reduced from 0.55
+    timing:
+      start_beats: 2.0  # On beat 2 (backbeat)
+      note_duration_seconds: 0.5  # Keep timing same - don't change this
+      loop: 0
+    notes:
+      frequencies: [1, -1]  # Play every other occurrence (less frequent)
+    envelope:
+      toneFreq: 200
+      noiseMix: 0.5  # Less noise for less annoying sound
+      duration: 0.1  # Shorter envelope duration
+
+  # 3. Melody: c4 pleasant, flowing melody
+  - name: "melody"
+    instrument: "piano"
+    volume: 0.45
+    timing:
+      start_beats: 0
+      note_duration_seconds: 0.5  # 120 BPM = 0.5s per beat (quarter notes)
+      loop: 0
+    notes:
+      scale: "c4major"
+      tones: [1, 2, 3, 5, 3, 2, 1, 5, 6, 8, 6, 5, 3, 5, 2, 1, 3, 5, 8, 6, 5, 3, 2, 1, 5, 3, 2, 1, 8, 6, 5, 3]  # Long flowing melody: C-D-E-G-E-D-C-G-A-C-A-G-E-G-D-C-E-G-C-A-G-E-D-C-G-E-D-C-C-A-G-E
+    envelope:
+      attack_seconds: 0.08  # Less aggressive
+      decay_seconds: 0.15  # Less aggressive
+      sustain_seconds: 0.5  # Higher sustain - e-piano like
+      release_seconds: 0.4  # Less aggressive
+
+  # Second melody: harmonic sequences
+  - name: "melody_harmonic"
+    instrument: "piano"
+    volume: 0.35
+    timing:
+      start_beats: 0.25  # Offset for harmonic interplay
+      note_duration_seconds: 0.5
+      loop: 0
+    notes:
+      scale: "c4major"
+      tones: [3, 5, 1, 5, 3, 1, 5, 3, 5, 1, 3, 5, 1, 5, 3, 1, 5, 3, 5, 1, 3, 5, 1, 5, 3, 1, 5, 3, 5, 1, 3, 5]  # Harmonic intervals: E-G-C-G-E-C-G-E-G-C-E-G-C-G-E-C-G-E-G-C-E-G-C-G-E-C-G-E-G-C-E-G
+    envelope:
+      attack_seconds: 0.08  # Less aggressive
+      decay_seconds: 0.1  # Minimal decay - e-piano like
+      sustain_seconds: 0.7  # Almost constant - e-piano like
+      release_seconds: 0.4  # Less aggressive
+
+  # Left hand melody 1: slower tempo (half notes - 1 sec per beat)
+  - name: "left_hand_1"
+    instrument: "piano"
+    volume: 0.30
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.0  # Half notes at 120 BPM
+      loop: 0
+    notes:
+      scale: "c3major"
+      tones: [1, 5, 1, 3, 5, 1, 5, 3, 1, 5, 1, 3, 5, 1, 5, 3]  # C-G-C-E-G-C-G-E-C-G-C-E-G-C-G-E
+    envelope:
+      attack_seconds: 0.15  # Less aggressive
+      decay_seconds: 0.2  # Less aggressive
+      sustain_seconds: 0.6  # Higher sustain
+      release_seconds: 0.3  # Less aggressive
+
+  # Left hand melody 2: slower tempo (half notes - 1 sec per beat)
+  - name: "left_hand_2"
+    instrument: "piano"
+    volume: 0.28
+    timing:
+      start_beats: 0.5  # Offset for harmonic layering
+      note_duration_seconds: 1.0  # Half notes at 120 BPM
+      loop: 0
+    notes:
+      scale: "c3major"
+      tones: [3, 1, 5, 1, 3, 5, 1, 3, 5, 1, 3, 1, 5, 1, 3, 5]  # E-C-G-C-E-G-C-E-G-C-E-C-G-C-E-G
+    envelope:
+      attack_seconds: 0.15  # Less aggressive
+      decay_seconds: 0.2  # Less aggressive
+      sustain_seconds: 0.6  # Higher sustain
+      release_seconds: 0.3  # Less aggressive
+
+  # Fast occasional runs - instrument just for these (plays every 8 beats)
+  - name: "fast_runs"
+    instrument: "piano"
+    volume: 0.25
+    timing:
+      start_beats: 4  # Starts after 4 beats, then repeats every 8 beats
+      note_duration_seconds: 0.125  # Very fast - 8th notes
+      loop: 0
+    notes:
+      scale: "c5major"  # Higher octave to stand out
+      tones: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 3, 5, -1, 8, 5, 3, -1, 1, 8, 5, -1, 3, 5, 8, -1, 5, 3, 1, -1, 8, 5, 3, -1]  # Lots of -1 at start, then occasional fast arpeggios
+    envelope:
+      attack_seconds: 0.05  # Less aggressive
+      decay_seconds: 0.1  # Less aggressive
+      sustain_seconds: 0.4  # Higher sustain
+      release_seconds: 0.15  # Less aggressive
+
+  # 4. Background: c3 C-E-G
+  - name: "background"
+    waveform: "sine"
+    volume: 0.25
+    timing:
+      start_beats: 0
+      note_duration_seconds: 4.0  # Long sustained notes
+      loop: 0
+    notes:
+      scale: "c3major"
+      tones: [1, 3, 5]  # C-E-G triad
+    envelope:
+      attack_seconds: 2.0
+      sustain_seconds: 9999
+      release_seconds: 2.0
+
+  # 5. More background: c2 deep harmonic (B-F#-D - B minor triad, deep and harmonic)
+  - name: "more_background"
+    waveform: "sine"
+    volume: 0.20
+    timing:
+      start_beats: 0
+      note_duration_seconds: 6.0  # Very slow, deep
+      loop: 0
+    notes:
+      scale: "c2major"
+      tones: [7, 4, 2]  # B-F#-D relative to C major (B minor triad)
+    envelope:
+      attack_seconds: 3.0
+      sustain_seconds: 9999
+      release_seconds: 3.0
+
+  # 6. High pitched: c6 C-E-D, very quiet, triangle wave
+  - name: "high_pitched"
+    waveform: "triangle"
+    volume: 0.05  # Very quiet as requested
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.0
+      loop: 0
+    notes:
+      scale: "c6major"
+      tones: [1, 3, 4]  # C-E-D
+    envelope:
+      attack_seconds: 0.1
+      decay_seconds: 0.2
+      sustain_seconds: 0.3
+      release_seconds: 0.4
+
+mixing:
+  master_volume: 1.0
+  reverb:
+    enabled: true
+    room_size: 0.5  # Reduced from 0.7
+    damping: 0.7  # Increased damping for less wet sound
+    wet_level: 0.15  # Reduced from 0.3 - much drier
+  stereo_width: 0.7
+

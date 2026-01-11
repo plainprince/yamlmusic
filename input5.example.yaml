@@ -1,0 +1,181 @@
+music:
+  name: "Input 5 - Pendulum Wave (Angular Momentum)"
+  bpm: 60
+  duration_seconds: 3600 # 1 Hour
+  loop: 1
+
+# Concept:
+# A "Grand Cycle" of 60 seconds.
+# We have 12 tracks (notes).
+# Track 1 completes 50 cycles in 60s.
+# Track 2 completes 51 cycles in 60s.
+# ...
+# Track 12 completes 61 cycles in 60s.
+# They will all phase shift and realign perfectly every 60 seconds.
+
+tracks:
+  # Note 1 (Lowest) - 50 cycles/min -> Period = 1.200s
+  - name: "Pendulum 1 (C3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.200
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [1]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 2 - 51 cycles/min -> Period = 1.176s
+  - name: "Pendulum 2 (D3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.17647
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [2]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 3 - 52 cycles/min -> Period = 1.154s
+  - name: "Pendulum 3 (E3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.15385
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [3]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 4 - 53 cycles/min -> Period = 1.132s
+  - name: "Pendulum 4 (F3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.13208
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [4]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 5 - 54 cycles/min -> Period = 1.111s
+  - name: "Pendulum 5 (G3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.11111
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [5]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 6 - 55 cycles/min -> Period = 1.091s
+  - name: "Pendulum 6 (A3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.09091
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [6]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 7 - 56 cycles/min -> Period = 1.071s
+  - name: "Pendulum 7 (B3)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.07143
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [7]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 8 - 57 cycles/min -> Period = 1.053s
+  - name: "Pendulum 8 (C4)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.05263
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [8]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 9 - 58 cycles/min -> Period = 1.034s
+  - name: "Pendulum 9 (D4)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.03448
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [9]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 10 - 59 cycles/min -> Period = 1.017s
+  - name: "Pendulum 10 (E4)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.01695
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [10]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 11 - 60 cycles/min -> Period = 1.000s
+  - name: "Pendulum 11 (F4)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 1.00000
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [11]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+  # Note 12 - 61 cycles/min -> Period = 0.984s
+  - name: "Pendulum 12 (G4)"
+    instrument: "piano"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 0.98361
+      loop: 0
+    notes:
+      scale: "C3major"
+      tones: [12]
+    envelope: { attack_seconds: 0.01, release_seconds: 0.3 }
+
+effects:
+  - type: "white_noise"
+    volume: 0.05
+    params: { min_frequency_hz: 5000, max_frequency_hz: 10000, fade_in_seconds: 10 }
+
+mixing:
+  master_volume: 0.8
+  reverb: { enabled: true, room_size: 0.6, wet_level: 0.2 }
+

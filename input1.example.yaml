@@ -1,0 +1,105 @@
+music:
+  name: "Nocturnal Drift v6"
+  info: "Minimal atmospheric sleeping music. Long evolving tones and textures."
+  duration_seconds: 3600
+  bpm: 60
+  loop: 3   # total playtime = 3 hours
+
+tracks:
+  - name: "low_drone"
+    notes:
+      tones: [1]
+      scale: "c2major"
+    waveform: "sine"
+    volume: 0.25
+    envelope:
+      attack_seconds: 15
+      sustain_seconds: 9999
+      release_seconds: 15
+    timing:
+      note_duration_seconds: 120
+      start_beats: 0
+      loop: 0   # infinite per track
+
+  - name: "warm_pad"
+    notes:
+      tones: [1, 5]
+      scale: "c3major"
+    waveform: "supersaw"
+    volume: 0.18
+    envelope:
+      attack_seconds: 10
+      sustain_seconds: 9999
+      release_seconds: 12
+    timing:
+      note_duration_seconds: 60
+      start_beats: 4
+      loop: 0
+
+  - name: "upper_pad"
+    notes:
+      tones: [1, 3, 5]
+      scale: "g3major"
+    waveform: "triangle"
+    volume: 0.12
+    envelope:
+      attack_seconds: 8
+      sustain_seconds: 9999
+      release_seconds: 10
+    timing:
+      note_duration_seconds: 90
+      start_beats: 8
+      loop: 0
+
+  - name: "soft_piano_echo"
+    notes:
+      tones: [1, 3, -1, 5]
+      scale: "a3minor"
+    instrument: "piano"
+    volume: 0.10
+    envelope:
+      attack_seconds: 1.5
+      decay_seconds: 6
+      sustain_seconds: 3
+      release_seconds: 8
+    timing:
+      note_duration_seconds: 12
+      start_beats: 0
+      loop: 0
+
+effects:
+  - type: "white_noise"
+    volume: 0.05
+    params:
+      min_frequency_hz: 200
+      max_frequency_hz: 4000
+      fade_in_seconds: 20
+      fade_out_seconds: 20
+
+  - type: "pink_noise"
+    volume: 0.03
+    params:
+      min_frequency_hz: 80
+      max_frequency_hz: 1200
+      modulation:
+        rate_hz: 0.05
+        depth: 0.2
+
+  - type: "slow_filter_sweep"
+    volume: 0.01
+    params:
+      target: "master"
+      min_cutoff_hz: 300
+      max_cutoff_hz: 2500
+      sweep_duration_seconds: 180
+      loop: true
+
+mixing:
+  master_volume: 0.7
+  reverb:
+    enabled: true
+    room_size: 0.85
+    damping: 0.6
+    wet_level: 0.4
+  stereo_width: 0.7
+

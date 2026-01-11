@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>YAML Music Player</title>
+	<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<h1>YAML Music Player</h1>
+	<p class="subtitle">Real-time playback using Web Audio API</p>
+
+	<div class="section">
+		<a href="/creator/">Create Music</a>
+		<input type="file" id="fileInput" accept=".yaml,.yml">
+	</div>
+
+	<div id="yamlDisplay" class="yaml-display" style="display: none;"></div>
+
+	<div id="status" class="status">
+		No file loaded
+	</div>
+
+	<div id="info" class="section" style="display: none;">
+		<div class="info-row">
+			<span>Name:</span>
+			<span id="musicName">-</span>
+		</div>
+		<div class="info-row">
+			<span>Duration:</span>
+			<span id="musicDuration">-</span>
+		</div>
+		<div class="info-row">
+			<span>BPM:</span>
+			<span id="musicBPM">-</span>
+		</div>
+		<div class="info-row">
+			<span>Loops:</span>
+			<span id="musicLoop">-</span>
+		</div>
+		<div class="info-row">
+			<span>Tracks:</span>
+			<span id="trackCount">-</span>
+		</div>
+	</div>
+
+	<div class="volume-control" id="volumeControl" style="display: none;">
+		<div class="volume-label">
+			<span>Volume</span>
+			<span id="volumeValue">100%</span>
+		</div>
+		<input type="range" id="volumeSlider" class="volume-slider" min="0" max="200" value="100">
+	</div>
+
+	<div class="position-control" id="positionControl" style="display: none;">
+		<div class="position-label">
+			<span>Position</span>
+			<span id="positionValue">0:00 / 0:00</span>
+		</div>
+		<input type="range" id="positionSlider" class="position-slider" min="0" max="100" value="0" step="0.1">
+	</div>
+
+  <div class="oscilloscope-container" id="oscilloscopeContainer" style="display: none;">
+    <canvas id="oscilloscope"></canvas>
+    <canvas id="waveform"></canvas>
+    <canvas id="spectrogram"></canvas>
+  </div>
+
+  <div class="section">
+    <button id="playBtn" disabled>Play</button>
+    <button id="stopBtn" disabled>Stop (Reset)</button>
+  </div>
+
+	<div id="tracksList" class="tracks-list" style="display: none;"></div>
+
+	<div id="effectsList" class="effects-list" style="display: none;"></div>
+
+	<div id="log" class="log" style="display: none;"></div>
+
+	<script src="app.js" type="module"></script>
+</body>
+
+</html>

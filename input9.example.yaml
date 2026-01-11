@@ -1,0 +1,344 @@
+music:
+  name: "Geometric Shapes - Waveform Patterns"
+  info: "Pure waveforms creating geometric patterns and shapes in visualizations"
+  duration_seconds: 100
+  bpm: 120
+  loop: 1
+
+tracks:
+  # 1. Perfect Circle - For π/2 phase offset, need delay = 1/(4f) where f is frequency
+  # C3 = 130.81 Hz, period = 1/130.81 = 0.00764s, π/2 = period/4 = 0.00191s
+  # At 48000 Hz sample rate, delay = 0.00191 * 48000 = 91.68 samples ≈ 92 samples
+  # But oscilloscope uses bufferLength/8 delay, so we need to match that
+  # Actually, for perfect circle: same frequency, same amplitude, π/2 phase
+  # The oscilloscope delay creates the phase relationship, so we just need same freq
+  - name: "circle"
+    waveform: "sine"
+    volume: 0.5
+    timing:
+      start_beats: 0
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]  # C3 - 130.81 Hz, oscilloscope delay creates π/2 phase
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # 2. Supersaw and detuned oscillators
+  - name: "supersaw_base"
+    waveform: "supersaw"
+    volume: 0.4
+    timing:
+      start_beats: 10
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "supersaw_detune1"
+    waveform: "sawtooth"
+    volume: 0.25
+    timing:
+      start_beats: 10
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "supersaw_detune2"
+    waveform: "sawtooth"
+    volume: 0.2
+    timing:
+      start_beats: 10.05  # Small phase offset for detuning
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "supersaw_detune3"
+    waveform: "sawtooth"
+    volume: 0.15
+    timing:
+      start_beats: 10.1
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # 3. Square and saw wave
+  - name: "square_wave"
+    waveform: "square"
+    volume: 0.5
+    timing:
+      start_beats: 20
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "saw_wave"
+    waveform: "sawtooth"
+    volume: 0.5
+    timing:
+      start_beats: 20
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # 4. Triangle waves - Perfect square (1:1 ratio, π/4 phase offset)
+  - name: "triangle_square_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 30
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_square_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 30.25  # π/4 phase offset for square rotated 45°
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # Triangle waves - Diamond (1:1 ratio, different phase)
+  - name: "triangle_diamond_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 40
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_diamond_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 40.125  # Different phase for diamond
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # Triangle waves - 2:1 ratio (bowtie/figure-8)
+  - name: "triangle_bowtie_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 50
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_bowtie_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 50
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c4major"
+      tones: [1]  # Octave - 2:1 ratio
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # Triangle waves - 3:2 ratio (perfect fifth)
+  - name: "triangle_fifth_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 60
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_fifth_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 60
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "g3major"
+      tones: [1]  # Perfect fifth - 3:2 ratio
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # Triangle waves - 3:1 ratio (triangle shape)
+  - name: "triangle_tri_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 70
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_tri_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 70
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "g4major"
+      tones: [1]  # 3:1 ratio approximation
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # Triangle waves - 4:3 ratio (perfect fourth)
+  - name: "triangle_fourth_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 80
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_fourth_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 80
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "f3major"
+      tones: [1]  # Perfect fourth - 4:3 ratio
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  # Triangle waves - 5:4 ratio (major third - DNA helix!)
+  - name: "triangle_dna_x"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 90
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "c3major"
+      tones: [1]
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+  - name: "triangle_dna_y"
+    waveform: "triangle"
+    volume: 0.5
+    timing:
+      start_beats: 90
+      note_duration_seconds: 5.0
+      loop: 1
+    notes:
+      scale: "e3major"
+      tones: [1]  # Major third - 5:4 ratio
+    envelope:
+      attack_seconds: 0.1
+      sustain_seconds: 9999
+      release_seconds: 0.1
+
+mixing:
+  master_volume: 1.0
+  reverb:
+    enabled: false  # No reverb to keep shapes clean
+  stereo_width: 0.5  # Narrow stereo for clearer shapes
+

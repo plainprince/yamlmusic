@@ -1,0 +1,32 @@
+{
+  "name": "yamlmusic",
+  "version": "1.0.0",
+  "description": "Generate sleeping music from YAML configuration",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "yamlmusic": "./index.js",
+    "yamlmusic-generate": "./generate.js"
+  },
+  "scripts": {
+    "start": "bun run index.js",
+    "generate": "bun run generate.js",
+    "server": "bun run server.js"
+  },
+  "keywords": ["music", "yaml", "audio", "sleeping"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "commander": "^11.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "js-yaml": "^4.1.0",
+    "openai": "^6.15.0",
+    "web-audio-engine": "^0.13.0",
+    "yoctocolors": "^2.1.2"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9"
+  }
+}
